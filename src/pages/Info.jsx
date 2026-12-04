@@ -43,9 +43,23 @@ const Info = ({ sendIngredientList }) => {
     setIngredientList(changeList);
   };
 
+  // chat 페이지로 이동되게 구현하기
   const handleNext = () => {
-    sendIngredientList(ingredientList);
-    history("/chat");
+    // 유효한 재료 목록
+    const filterDataList = ingredientList.filter(
+      (item) => item.value.trim() !== "",
+    );
+
+    // 부모 페이지에 데이터 넘기기
+    if (filterDataList.length) {
+      // 재료 입력값이 1개 이상 있는 경우
+      sendIngredientList(filterDataList);
+      history("/chat");
+
+      return;
+    }
+    // 재료 입력값이 없는 경우
+    alert("재료를 최소 1개 이상 입력해주세요");
   };
 
   // view
@@ -68,7 +82,7 @@ const Info = ({ sendIngredientList }) => {
 
         {/* START:form 영역 */}
         <div className="mt-20 overflow-auto">
-          <form>
+          <form onSubmit={(event) => event.preventDefault()}>
             {/* START:input 영역 */}
             <div>
               {ingredientList.map((item) => (
